@@ -31,7 +31,10 @@ export class LiveItem {
   start: Date
 
   @Index()
-  @Column()
+  @Column({
+    type: 'varchar',
+    length: 14
+  })
   status: LiveItemStatus
 
   @OneToOne(() => Episode, (episode) => episode.liveItem, {
