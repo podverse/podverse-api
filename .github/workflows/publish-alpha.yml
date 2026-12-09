@@ -44,14 +44,15 @@ jobs:
 
       - name: Determine next alpha version
         id: version
+        env:
+          GHCR_TOKEN: ${{ secrets.GHCR_REGISTRY_TOKEN }}
         run: |
           BASE_VERSION=$(node -p "require('./package.json').version")
           BASE_VERSION=$(echo "$BASE_VERSION" | sed 's/-.*//')
           IMAGE_NAME=ghcr.io/${{ github.repository }}/podverse-api
 
           # Use a PAT with read:packages scope
-          TOKEN="${{ secrets.GHCR_REGISTRY_TOKEN }}"
-          TAGS_JSON=$(curl -s -H "Authorization: Bearer $TOKEN" \
+          TAGS_JSON=$(curl -s -H "Authorization: Bearer $GHCR_TOKEN" \
             "https://ghcr.io/v2/${{ github.repository }}/podverse-api/tags/list")
           echo "Raw tags JSON: $TAGS_JSON"
           TAGS=$(echo "$TAGS_JSON" | jq -r '.tags[]' | grep "alpha" || true)
